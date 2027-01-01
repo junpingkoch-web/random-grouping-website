@@ -24,11 +24,13 @@
     'analytics_storage': 'denied', 'wait_for_update': 500
   });
   (function(){
+    if (typeof window.__tcfapi === 'function') return;
     var KEY='cookieConsent', saved=localStorage.getItem(KEY);
     function apply(g){ gtag('consent','update',{ad_storage:g?'granted':'denied',ad_user_data:g?'granted':'denied',ad_personalization:g?'granted':'denied',analytics_storage:g?'granted':'denied'}); }
     if (saved==='granted') { apply(true); }
     else if (saved!=='denied') {
       document.addEventListener('DOMContentLoaded', function(){
+        if (typeof window.__tcfapi === 'function') return;
         var b=document.createElement('div');
         b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#242220;color:#F6F4EF;padding:14px 18px;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #3E3A35;box-shadow:0 -2px 12px rgba(0,0,0,.25);';
         b.innerHTML='<span style="flex:1;min-width:240px;">本站使用 Cookie 用于统计访问与展示广告 · This site uses cookies for analytics and ads · Diese Website nutzt Cookies für Statistik und Werbung</span><span style="display:flex;gap:8px;flex-shrink:0;"><button id="cc-reject" style="background:transparent;border:1px solid #8B8378;color:#F6F4EF;padding:8px 14px;min-height:44px;border-radius:6px;cursor:pointer;">仅必要 · Essential only · Nur essenziell</button><button id="cc-accept" style="background:#C6A154;border:none;color:#171512;padding:8px 14px;min-height:44px;border-radius:6px;cursor:pointer;font-weight:600;">接受 · Accept · Akzeptieren</button></span>';
@@ -240,17 +242,6 @@
     margin:0 auto;
     text-wrap:balance;
   }
-
-  /* ad slots */
-  .ad-slot{
-    max-width:920px; margin:28px auto; padding:14px 20px;
-    border:1.5px dashed var(--border); border-radius:var(--radius);
-    background:var(--surface-2); min-height:90px;
-    display:flex; align-items:center; justify-content:center;
-    overflow:hidden;
-  }
-  .ad-slot.in-content{ min-height:110px; }
-  .ad-slot ins.adsbygoogle{ width:100%; }
 
   /* tool card */
   .tool-card{
@@ -564,6 +555,7 @@
         <a href="https://junpingkoch-web.github.io/contact.html" target="_blank" rel="noopener">Contact · 联系</a>
         <a href="https://junpingkoch-web.github.io/privacy.html" target="_blank" rel="noopener">Privacy · 隐私</a>
         <a href="https://junpingkoch-web.github.io/terms.html" target="_blank" rel="noopener">Terms · 条款</a>
+        <a href="https://junpingkoch-web.github.io/impressum.html" target="_blank" rel="noopener">Impressum · 法律声明</a>
       </nav>
     </footer>
   </main>
@@ -698,7 +690,7 @@
     },
     de: {
       "meta.title": "Zufallsgruppen-Generator – Kostenloses Online-Tool zum Teams Auslosen",
-      "meta.description": "Kostenloser Online-Zufallsgruppen-Generator. Liste einfügen und Personen sofort nach Gruppenanzahl oder Gruppengröße zufällig aufteilen. Ideal für Unterricht, Teambuilding, Lesekreise und faire Losziehungen — keine Anmeldung nötig, Ergebnis mit einem Klick kopieren.",
+      "meta.description": "Kostenloser Online-Zufallsgruppen-Generator. Liste einfügen und Personen sofort nach Gruppenanzahl oder Gruppengrösse zufällig aufteilen. Ideal für Unterricht, Teambuilding, Lesekreise und faire Losziehungen — keine Anmeldung nötig, Ergebnis mit einem Klick kopieren.",
       "brand.kicker": "Faires Losverfahren",
       "title": "Zufallsgruppen-Generator",
       "subtitle": "Liste einfügen, Aufteilungsmethode wählen und mit einem Klick zufällig gruppieren. Ideal für den Unterricht, Teambuilding, Lesekreise und jede faire Losziehung.",
@@ -707,7 +699,7 @@
       "field.dedupeLabel": "Doppelte Namen automatisch entfernen",
       "field.splitMethod": "Aufteilungsmethode",
       "mode.byGroups": "Nach Gruppenanzahl",
-      "mode.bySize": "Nach Gruppengröße",
+      "mode.bySize": "Nach Gruppengrösse",
       "label.numGroups": "Anzahl der Gruppen",
       "label.peoplePerGroup": "Personen pro Gruppe",
       "unit.groups": "Gruppen",
@@ -717,7 +709,7 @@
       "btn.copy": "Ergebnis kopieren",
       "count.people": "{n} Personen",
       "error.needTwo": "Bitte gib mindestens 2 Namen ein, bevor du gruppierst.",
-      "error.needPositive": "Bitte gib eine Zahl größer als 0 ein.",
+      "error.needPositive": "Bitte gib eine Zahl grösser als 0 ein.",
       "error.groupCountExceeds": "Die Gruppenanzahl kann die Gesamtzahl der Personen nicht übersteigen — automatisch auf {n} Gruppen angepasst.",
       "results.title": "Ergebnis",
       "results.meta": "{groups} Gruppen · {people} Personen insgesamt",
@@ -728,15 +720,15 @@
       "copy.groupLine": "Gruppe {n} ({count} Personen): {names}",
       "section.guide.title": "So wird's gemacht",
       "guide.step1": "<strong>Liste einfügen:</strong> Trage oben alle Namen ein — eine pro Zeile oder durch Kommas getrennt.",
-      "guide.step2": "<strong>Aufteilungsmethode wählen:</strong> „Nach Gruppenanzahl\" eignet sich für eine feste Anzahl Gruppen, z. B. 4 Teams; „Nach Gruppengröße\" eignet sich für eine feste Gruppengröße, z. B. 5 Personen pro Gruppe.",
-      "guide.step3": "<strong>Zahl festlegen:</strong> Gib die Gruppenanzahl oder Gruppengröße ein — das Tool gleicht automatisch aus, sodass sich die Gruppengrößen um höchstens eine Person unterscheiden.",
-      "guide.step4": "<strong>Auf „Zufällig gruppieren\" klicken:</strong> Die Liste wird zufällig gemischt und gleichmäßig auf die Gruppen verteilt — das Ergebnis erscheint sofort unten, jede Gruppe mit eigener Farbmarkierung.",
+      "guide.step2": "<strong>Aufteilungsmethode wählen:</strong> „Nach Gruppenanzahl\" eignet sich für eine feste Anzahl Gruppen, z. B. 4 Teams; „Nach Gruppengrösse\" eignet sich für eine feste Gruppengrösse, z. B. 5 Personen pro Gruppe.",
+      "guide.step3": "<strong>Zahl festlegen:</strong> Gib die Gruppenanzahl oder Gruppengrösse ein — das Tool gleicht automatisch aus, sodass sich die Gruppengrössen um höchstens eine Person unterscheiden.",
+      "guide.step4": "<strong>Auf „Zufällig gruppieren\" klicken:</strong> Die Liste wird zufällig gemischt und gleichmässig auf die Gruppen verteilt — das Ergebnis erscheint sofort unten, jede Gruppe mit eigener Farbmarkierung.",
       "guide.step5": "<strong>Mit dem Ergebnis nicht zufrieden?</strong> Klicke auf „Neu mischen\", um dieselbe Liste erneut auszulosen, oder auf „Ergebnis kopieren\", um das Ergebnis in ein Dokument oder einen Chat einzufügen.",
       "section.usecases.title": "Anwendungsfälle",
       "usecase1.title": "Gruppenarbeit im Unterricht",
       "usecase1.body": "Lehrkräfte können Schüler:innen zufällig in kleine Gruppen für Diskussionen, Debatten oder Gruppenarbeit einteilen — niemand kann mehr Bevorzugung unterstellen.",
       "usecase2.title": "Teambuilding-Aktivitäten",
-      "usecase2.body": "Teile einen Firmenausflug oder ein Kennenlernspiel gleichmäßig in Teams auf und zeige das Ergebnis direkt auf dem Bildschirm — ohne manuelles Namenlisten-Jonglieren.",
+      "usecase2.body": "Teile einen Firmenausflug oder ein Kennenlernspiel gleichmässig in Teams auf und zeige das Ergebnis direkt auf dem Bildschirm — ohne manuelles Namenlisten-Jonglieren.",
       "usecase3.title": "Lesekreise &amp; Interessengruppen",
       "usecase3.body": "Teile eine Gruppe in feste Diskussionsrunden auf, wechsle die Themenleitung reihum und sorge für faire Redezeit.",
       "usecase4.title": "Jury-Einteilung &amp; Präsentationsreihenfolge",
@@ -748,14 +740,14 @@
       "section.faq.title": "Häufig gestellte Fragen",
       "faq1.q": "Ist die Gruppierung wirklich zufällig, oder könnte sie bestimmte Personen bevorzugen?",
       "faq1.a": "Ja, sie ist wirklich zufällig. Das Tool mischt zunächst die gesamte Liste mit dem Fisher-Yates-Algorithmus und verteilt die Namen dann der Reihe nach auf die Gruppen — jede Person hat die gleiche Chance, in jede Gruppe zu gelangen, das Ergebnis lässt sich nicht beeinflussen.",
-      "faq2.q": "Was passiert, wenn sich die Personenzahl nicht gleichmäßig aufteilen lässt?",
-      "faq2.a": "Das Tool berechnet automatisch, wie viele Gruppen benötigt werden, und verteilt den Rest gleichmäßig darauf — die Gruppengrößen unterscheiden sich dadurch nie um mehr als eine Person.",
+      "faq2.q": "Was passiert, wenn sich die Personenzahl nicht gleichmässig aufteilen lässt?",
+      "faq2.a": "Das Tool berechnet automatisch, wie viele Gruppen benötigt werden, und verteilt den Rest gleichmässig darauf — die Gruppengrössen unterscheiden sich dadurch nie um mehr als eine Person.",
       "faq3.q": "Was passiert mit doppelten Namen in meiner Liste?",
       "faq3.a": "Aktiviere „Doppelte Namen automatisch entfernen\", um exakte Duplikate vor der Gruppierung zu entfernen. Lass die Option aus, um Duplikate zu behalten — praktisch, wenn du gleichnamige Personen mit IDs oder Nummern unterscheidest.",
       "faq4.q": "Wie viele Personen kann dieses Tool auf einmal verarbeiten?",
-      "faq4.a": "Alles läuft lokal in deinem Browser, es gibt also keine feste Obergrenze — Listen von wenigen Personen bis zu mehreren Hundert werden sofort gemischt. Bei sehr großen Listen hält „Nach Gruppengröße\" jede Gruppe in einer handhabbaren Größe.",
+      "faq4.a": "Alles läuft lokal in deinem Browser, es gibt also keine feste Obergrenze — Listen von wenigen Personen bis zu mehreren Hundert werden sofort gemischt. Bei sehr grossen Listen hält „Nach Gruppengrösse\" jede Gruppe in einer handhabbaren Grösse.",
       "faq5.q": "Wird meine Liste irgendwohin hochgeladen oder gespeichert?",
-      "faq5.a": "Nein. Jeder Name und jedes Ergebnis wird ausschließlich in deinem eigenen Browser berechnet und angezeigt — nichts wird auf einen Server hochgeladen oder gespeichert, und beim Neuladen der Seite wird alles gelöscht.",
+      "faq5.a": "Nein. Jeder Name und jedes Ergebnis wird ausschliesslich in deinem eigenen Browser berechnet und angezeigt — nichts wird auf einen Server hochgeladen oder gespeichert, und beim Neuladen der Seite wird alles gelöscht.",
       "footer.text": "© <span id=\"year\"></span> Zufallsgruppen-Generator · Alle Berechnungen laufen lokal in deinem Browser — es werden keine Daten hochgeladen"
     }
   };
